@@ -1,0 +1,26 @@
+{
+  "skill_name": "causal-analyze",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "分析 simple_test_data.csv 中 final_flush_gap 的因果驱动因子。数据在 D:/FrontProjects/data-agent-analyze/agentic_phone_dimension_benchmark/data/simple_test_data.csv，200 行 17 列。请帮我做因果分析，找出关键驱动因子、交互效应和阈值效应，并给出管控建议。",
+      "expected_output": "生成 causal_analysis_report.md（中文），4 张中文图表（PNG），应能发现 frame_wall_bias -> intermediate_gap -> final_flush_gap 的因果链",
+      "files": ["D:/FrontProjects/data-agent-analyze/agentic_phone_dimension_benchmark/data/simple_test_data.csv"],
+      "truth_rules": ["R1", "R5"]
+    },
+    {
+      "id": 2,
+      "prompt": "分析 touch_failure_risk 的关键因子。数据路径 D:/FrontProjects/data-agent-analyze/agentic_phone_dimension_benchmark/data/simple_test_data.csv。重点关注 display_flex_bias 和 env_temp、env_humidity 的交互效应。",
+      "expected_output": "生成 causal_analysis_report.md（中文），应能发现 display_flex_bias x env_temp x env_humidity 的交互效应",
+      "files": ["D:/FrontProjects/data-agent-analyze/agentic_phone_dimension_benchmark/data/simple_test_data.csv"],
+      "truth_rules": ["R2"]
+    },
+    {
+      "id": 3,
+      "prompt": "分析 final_back_cover_step 的异常原因。数据在 D:/FrontProjects/data-agent-analyze/agentic_phone_dimension_benchmark/data/simple_test_data.csv。特别想了解 battery_swelling_index 是否通过 stress_proxy 传导到背盖台阶。",
+      "expected_output": "生成 causal_analysis_report.md（中文），应能发现 battery_swelling_index -> stress_proxy -> final_back_cover_step 的中介路径，以及 frame_wall_bias 的阈值效应",
+      "files": ["D:/FrontProjects/data-agent-analyze/agentic_phone_dimension_benchmark/data/simple_test_data.csv"],
+      "truth_rules": ["R3", "R4"]
+    }
+  ]
+}
